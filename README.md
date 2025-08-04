@@ -171,19 +171,11 @@ logging:
 
 ## 🤝 贡献指南
 
-我们欢迎任何形式的贡献！请阅读我们的 [贡献指南](CONTRIBUTING.md) 了解详细信息。
-
-### 快速开始贡献
-
 1. Fork 本仓库
 2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
 3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
 5. 开启 Pull Request
-
-### 行为准则
-
-请注意，本项目遵循 [行为准则](CODE_OF_CONDUCT.md)。参与本项目即表示您同意遵守其条款。
 
 ## 📄 许可证
 
