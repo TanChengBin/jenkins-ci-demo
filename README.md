@@ -126,82 +126,7 @@ mvn clean package
 mvn clean package -DskipTests
 ```
 
-### Docker 部署
 
-创建 Dockerfile：
-```dockerfile
-FROM openjdk:8-jre-slim
-
-WORKDIR /app
-
-COPY target/jenkins-ci-demo-1.0.jar app.jar
-
-EXPOSE 8080
-
-CMD ["java", "-jar", "app.jar"]
-```
-
-构建和运行：
-```bash
-# 构建镜像
-docker build -t jenkins-ci-demo-backend .
-
-# 运行容器
-docker run -p 8080:8080 jenkins-ci-demo-backend
-```
-
-## 🔄 Jenkins CI/CD 配置
-
-### Jenkinsfile 示例
-
-```groovy
-pipeline {
-    agent any
-    
-    tools {
-        maven 'Maven-3.8.1'
-        jdk 'JDK-8'
-    }
-    
-    stages {
-        stage('Checkout') {
-            steps {
-                git 'https://github.com/TanChengBin/jenkins-ci-demo.git'
-            }
-        }
-        
-        stage('Build') {
-            steps {
-                sh 'mvn clean compile'
-            }
-        }
-        
-        stage('Test') {
-            steps {
-                sh 'mvn test'
-            }
-        }
-        
-        stage('Package') {
-            steps {
-                sh 'mvn clean package -DskipTests'
-            }
-        }
-        
-        stage('Deploy') {
-            steps {
-                sh 'java -jar target/jenkins-ci-demo-1.0.jar &'
-            }
-        }
-    }
-    
-    post {
-        always {
-            cleanWs()
-        }
-    }
-}
-```
 
 ## 🧪 测试
 
@@ -246,11 +171,19 @@ logging:
 
 ## 🤝 贡献指南
 
+我们欢迎任何形式的贡献！请阅读我们的 [贡献指南](CONTRIBUTING.md) 了解详细信息。
+
+### 快速开始贡献
+
 1. Fork 本仓库
 2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
 3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
 5. 开启 Pull Request
+
+### 行为准则
+
+请注意，本项目遵循 [行为准则](CODE_OF_CONDUCT.md)。参与本项目即表示您同意遵守其条款。
 
 ## 📄 许可证
 
