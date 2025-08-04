@@ -1,0 +1,15 @@
+# 应用配置
+spring:
+  application:
+    name: jenkins-ci-demo
+
+# 服务器配置
+server:
+  port: 8080
+
+# 日志配置
+logging:
+  level:
+    com.cpolar.jenkinscidemo: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
